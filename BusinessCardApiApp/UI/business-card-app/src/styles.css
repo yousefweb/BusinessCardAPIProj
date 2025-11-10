@@ -1,0 +1,13 @@
+.table-silver thead {
+  background-color: rgba(192, 192, 192, 0.6) !important;
+  color: #000 !important;
+}
+
+.table-silver th {
+  border-color: #ccc !important;
+  background-color: rgb(234 239 246);
+  text-align: center;
+}
+.table-silver td {
+  text-align: center !important;
+}

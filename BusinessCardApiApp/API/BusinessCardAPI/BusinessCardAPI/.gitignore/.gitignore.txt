@@ -1,0 +1,55 @@
+﻿##########################
+# .NET / Visual Studio
+##########################
+
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.vs/
+.vscode/
+*.pidb
+*.svclog
+*.pdb
+*.dbmdl
+*.jfm
+
+# ASP.NET publish output
+**/Properties/PublishProfiles/
+**/wwwroot/
+
+# Build artifacts
+Debug/
+Release/
+x64/
+x86/
+*.dll
+*.exe
+
+##########################
+# Node / Angular
+##########################
+
+node_modules/
+dist/
+npm-debug.log
+yarn-error.log
+*.tsbuildinfo
+
+# Angular environment overrides (optional)
+/src/environments/environment*.ts
+
+##########################
+# OS files
+##########################
+
+.DS_Store
+Thumbs.db
+
+##########################
+# Logs
+##########################
+
+*.log
+logs/

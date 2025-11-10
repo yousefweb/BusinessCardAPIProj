@@ -1,0 +1,72 @@
+<div class="card shadow">
+  <div class="card-header bg-primary text-white">
+    <h5 class="mb-0">Business Card List</h5>
+  </div>
+
+  <div class="card-body">
+
+    <div class="row mb-3">
+      <div class="col-md-4">
+        <input [(ngModel)]="filter.name" class="form-control" placeholder="Filter by Name">
+      </div>
+
+      <div class="col-md-4">
+        <input [(ngModel)]="filter.email" class="form-control" placeholder="Filter by Email">
+      </div>
+
+      <div class="col-md-4">
+        <button class="btn btn-primary w-100" (click)="loadCards()">Filter</button>
+      </div>
+    </div>
+<div class="d-flex mb-3">
+  <a 
+    class="btn btn-outline-primary me-2"
+    [href]="env.apiUrl + '/export/csv'"
+    target="_blank">
+    Export CSV
+  </a>
+
+  <a 
+    class="btn btn-outline-secondary"
+    [href]="env.apiUrl + '/export/xml'"
+    target="_blank">
+    Export XML
+  </a>
+</div>
+
+
+
+<table class="table table-bordered table-silver">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Photo</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+      <tbody>
+        <tr *ngFor="let c of cards">
+          <td>{{ c.name }}</td>
+          <td>{{ c.email }}</td>
+          <td>{{ c.phone }}</td>
+
+          <td>
+            <img *ngIf="c.photoBase64"
+                 [src]="c.photoBase64"
+                 class="img-thumbnail"
+                 style="width:80px;height:auto;">
+          </td>
+
+          <td>
+            <button class="btn btn-danger btn-sm" (click)="deleteCard(c.id)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>

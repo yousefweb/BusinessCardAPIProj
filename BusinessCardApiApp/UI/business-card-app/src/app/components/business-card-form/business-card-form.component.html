@@ -1,0 +1,121 @@
+<div class="card shadow">
+  <div class="card-header bg-success text-white">
+    <h5 class="mb-0">Add New Business Card</h5>
+  </div>
+
+  <div class="card-body">
+
+    <form [formGroup]="cardForm" (ngSubmit)="onSubmit()">
+
+      <div class="row mb-3">
+        
+      
+        <div class="col-md-6">
+          <label class="form-label">Name</label>
+          <input formControlName="name" class="form-control"
+                 [ngClass]="{ 'is-invalid': cardForm.get('name')?.invalid && cardForm.get('name')?.touched }">
+
+          <div class="invalid-feedback" *ngIf="cardForm.get('name')?.errors?.['required'] && cardForm.get('name')?.touched">
+            Name is required.
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label d-block">Gender</label>
+
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" formControlName="gender" value="Male">
+            <label class="form-check-label">Male</label>
+          </div>
+
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" formControlName="gender" value="Female">
+            <label class="form-check-label">Female</label>
+          </div>
+
+          <div class="invalid-feedback d-block"
+               *ngIf="cardForm.get('gender')?.errors?.['required'] && cardForm.get('gender')?.touched">
+            Gender is required.
+          </div>
+        </div>
+
+      </div>
+
+      <div class="row mb-3">
+
+        <div class="col-md-6">
+          <label class="form-label">Date of Birth</label>
+          <input type="date" formControlName="dateOfBirth" class="form-control"
+                 [ngClass]="{ 'is-invalid': cardForm.get('dateOfBirth')?.invalid && cardForm.get('dateOfBirth')?.touched }">
+
+          <div class="invalid-feedback"
+               *ngIf="cardForm.get('dateOfBirth')?.errors?.['required'] && cardForm.get('dateOfBirth')?.touched">
+            Date of birth is required.
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Email</label>
+          <input formControlName="email" type="email" class="form-control"
+                 [ngClass]="{ 'is-invalid': cardForm.get('email')?.invalid && cardForm.get('email')?.touched }">
+
+          <div class="invalid-feedback"
+               *ngIf="cardForm.get('email')?.errors?.['required'] && cardForm.get('email')?.touched">
+            Email is required.
+          </div>
+
+          <div class="invalid-feedback"
+               *ngIf="cardForm.get('email')?.errors?.['email'] && cardForm.get('email')?.touched">
+            Enter a valid email address.
+          </div>
+        </div>
+
+      </div>
+
+      <div class="row mb-3">
+
+      
+        <div class="col-md-6">
+          <label class="form-label">Phone</label>
+          <input formControlName="phone" class="form-control"
+                 [ngClass]="{ 'is-invalid': cardForm.get('phone')?.invalid && cardForm.get('phone')?.touched }">
+
+          <div class="invalid-feedback"
+               *ngIf="cardForm.get('phone')?.touched && cardForm.get('phone')?.invalid">
+            Phone is invalid.
+          </div>
+        </div>
+
+     
+        <div class="col-md-6">
+          <label class="form-label">Address</label>
+          <input formControlName="address" class="form-control"
+                 [ngClass]="{ 'is-invalid': cardForm.get('address')?.invalid && cardForm.get('address')?.touched }">
+
+          <div class="invalid-feedback"
+               *ngIf="cardForm.get('address')?.errors?.['required'] && cardForm.get('address')?.touched">
+            Address is required.
+          </div>
+        </div>
+
+      </div>
+
+     
+      <div class="mb-3">
+        <label class="form-label">Upload Photo</label>
+        <input type="file" class="form-control" (change)="onFileSelected($event)">
+      </div>
+
+      <div class="mb-3" *ngIf="imagePreview">
+        <img [src]="imagePreview" class="img-thumbnail" style="width:150px;">
+      </div>
+
+
+      <div class="d-flex justify-content-center mt-3">
+        <button class="btn btn-success w-50" type="submit">Save</button>
+      </div>
+
+    </form>
+
+  </div>
+</div>

@@ -1,0 +1,63 @@
+<div class="card shadow">
+  <div class="card-header bg-primary text-white">
+    <h5 class="mb-0">Import Business Cards (CSV / XML)</h5>
+  </div>
+
+  <div class="card-body">
+
+    <!-- CSV/XML Upload -->
+    <input type="file" class="form-control mb-3" (change)="onFileSelected($event)">
+
+    <div class="d-flex gap-2 mb-3">
+      <button class="btn btn-primary" (click)="upload()" [disabled]="loading || !file">Preview</button>
+      <button class="btn btn-success" (click)="saveAll()" [disabled]="loading || preview.length === 0">Save All</button>
+      <button class="btn btn-outline-secondary" (click)="clear()">Clear</button>
+    </div>
+
+    <div class="mt-4">
+      <h5>Or Import Using QR Code</h5>
+
+      <input type="file"
+             class="form-control mb-2"
+             accept="image/*"
+             (change)="onQrFileSelected($event)">
+
+      <button class="btn btn-dark"
+              (click)="uploadQr()"
+              [disabled]="loading || !qrFile">
+        Read QR
+      </button>
+    </div>
+
+    <div *ngIf="errorMsg" class="alert alert-danger mt-3">{{ errorMsg }}</div>
+    <div *ngIf="loading">Loading...</div>
+
+    <!-- Preview -->
+    <div *ngIf="preview.length > 0" class="mt-4">
+      <h5>Preview ({{ preview.length }})</h5>
+      <table class="table table-bordered text-center">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>DOB</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Address</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of preview">
+            <td>{{ c.name }}</td>
+            <td>{{ c.gender }}</td>
+            <td>{{ c.dateOfBirth | date:'yyyy-MM-dd' }}</td>
+            <td>{{ c.email }}</td>
+            <td>{{ c.phone }}</td>
+            <td>{{ c.address }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
